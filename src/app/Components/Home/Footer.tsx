@@ -1,10 +1,19 @@
+'use client'
 
 import { sideMenuOptions } from "@/app/utils/Object";
 import Link from "next/link";
+import { motion } from 'framer-motion';
+
 const Footer = () => {
     return (<>
         {/* don't forget to handle the height in the footer */}
-        <div className="bg-secondary text-text_color  mt-20">
+        <motion.div
+            className="bg-secondary text-text_color  mt-20"
+            initial={{ opacity: 0, y: 60 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+            viewport={{ once: true, amount: 0.4 }}
+        >
             <div className=" mx-auto  px-4 py-16 sm:px-6 lg:px-8 lg:pt-24">
                 <div className="lg:flex lg:items-end lg:justify-between">
                     <div>
@@ -32,7 +41,7 @@ const Footer = () => {
                     Copyright &copy; {new Date().getFullYear()}. All rights reserved.
                 </p>
             </div>
-        </div>
+        </motion.div>
     </>);
 }
 
